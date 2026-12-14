@@ -1,0 +1,51 @@
+:root{color-scheme:light;--bg:#f6f3fa;--paper:#fff;--ink:#2a2033;--soft:#655a70;--plum:#6f5186;--lilac:#cbb8dd;--gold:#f0ad2e}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1d1724;--paper:#2a2233;--ink:#f3eef8;--soft:#bdb1c9;--plum:#b995d3;--lilac:#4d3d5e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 Figtree,system-ui,sans-serif}
+.wrap{max-width:58rem;margin:auto;padding:1.25rem}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1}
+h1{font-size:clamp(3rem,11vw,6rem);font-weight:800;letter-spacing:-.03em}
+h2{font-size:2.2rem;margin-bottom:1.5rem}
+h3{font-size:1.35rem}
+a{color:var(--plum)}
+nav{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+nav a,button{font:600 .95rem Figtree,system-ui,sans-serif;color:var(--ink);text-decoration:none;padding:.45rem .9rem;border:0;border-radius:2rem;background:transparent;cursor:pointer}
+nav a[aria-current=page]{background:var(--plum);color:var(--bg)}
+#theme{margin-left:auto;background:var(--lilac)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{padding:3.5rem 0;min-height:65vh;animation:open .45s ease}
+@keyframes open{from{opacity:0;transform:perspective(900px) rotateX(-8deg)}}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:2rem;align-items:center}
+.hero p{max-width:34rem;margin:1.25rem 0;color:var(--soft)}
+.btn{display:inline-block;background:var(--plum);color:var(--bg);padding:.7rem 1.3rem;border-radius:2rem;font-weight:600;text-decoration:none}
+#bird{width:100%;padding:0;border-radius:1rem;transition:transform .5s}
+#bird:hover{transform:rotate(-5deg) translateY(-6px)}
+.hint{text-align:center;font-size:.85rem;color:var(--soft)}
+/* folded paper corner */
+.sheet{position:relative;background:var(--paper);padding:1.5rem 1.75rem;margin-bottom:1.25rem;clip-path:polygon(0 0,calc(100% - 2rem) 0,100% 2rem,100% 100%,0 100%)}
+.sheet::after{content:"";position:absolute;top:0;right:0;width:2rem;height:2rem;background:var(--lilac);clip-path:polygon(0 0,100% 100%,0 100%)}
+.when{color:var(--soft);font-size:.95rem}
+ul{padding-left:1.2rem;margin-top:.75rem}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;padding:0;margin-bottom:2rem}
+.chips li{background:var(--lilac);padding:.4rem 1rem;border-radius:2rem;font-weight:600}
+.filters{margin-bottom:1.25rem;display:flex;flex-wrap:wrap;gap:.4rem}
+.filters button[aria-pressed=true]{background:var(--lilac)}
+footer{color:var(--soft);font-size:.9rem;padding-bottom:1rem}
+@media(max-width:640px){.hero{grid-template-columns:1fr}#bird{max-width:15rem;display:block;margin:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- The fun bits ---------- */
+body{background-image:radial-gradient(circle at 10% 15%,#d9577a26,transparent 30rem),radial-gradient(circle at 90% 30%,#f0ad2e2b,transparent 28rem),radial-gradient(circle at 50% 100%,#2f8f8326,transparent 32rem);background-attachment:fixed}
+h1{color:var(--plum)}
+#bird svg{animation:float 4s ease-in-out infinite;filter:drop-shadow(0 14px 10px #0003)}
+@keyframes float{50%{transform:translateY(-12px) rotate(2deg)}}
+.typer b{background:var(--gold);color:#2a2033;padding:.1rem .5rem;border-radius:.3rem;display:inline-block;transform:rotate(-1.5deg)}
+.sheet{border-left:.5rem solid var(--gold)}
+.sheet:nth-of-type(even){border-left-color:#d9577a}
+.confetti{position:fixed;width:12px;height:12px;pointer-events:none;clip-path:polygon(50% 0,100% 100%,0 80%)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1rem;margin:.75rem 0 2.5rem}
+.flip{display:grid;min-height:8.5rem;padding:0;border-radius:0;background:none;perspective:700px}
+.flip span{grid-area:1/1;display:grid;place-items:center;padding:1rem;backface-visibility:hidden;transition:transform .6s;background:var(--lilac);font-size:1.1rem}
+.flip .back{background:var(--plum);color:var(--bg);font-size:.95rem;transform:rotateY(180deg)}
+.flip[aria-pressed=true] .front{transform:rotateY(180deg)}
+.flip[aria-pressed=true] .back{transform:rotateY(360deg)}
